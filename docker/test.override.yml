@@ -5,8 +5,12 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
+    volumes:
+      - ../:/opt/deploy/intel_owl
+    environment:
+      - DEBUG=True
 
   nginx:
     build:
       context: ..
-      dockerfile: ./${DOCKERFILE_NGINX}
+      dockerfile: docker/Dockerfile_nginx
